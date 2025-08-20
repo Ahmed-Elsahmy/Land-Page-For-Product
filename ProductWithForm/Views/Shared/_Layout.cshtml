@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Smarkting</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ProductWithForm.styles.css" asp-append-version="true" />
+
+    <!-- Google Fonts (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* لجعل الخط العربي هو الأساسي في الموقع */
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Product" asp-action="Index">Smarkting</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center">
+            &copy; 2025 - Smarkting -
+            <!-- ✅ هذا هو الرابط المعدل الذي يفتح النافذة المنبثقة -->
+            <a href="#" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal">
+                سياسة الاستبدال والاسترجاع والخصوصية
+            </a>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- ✅ قسم النافذة المنبثقة (Modal) لسياسة الخصوصية -->
+    <!-- ========================================================= -->
+    <div class="modal fade" id="privacyPolicyModal" tabindex="-1" aria-labelledby="privacyPolicyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="privacyPolicyModalLabel">السياسات والشروط</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="text-align: right; direction: rtl;">
+
+                    <!-- سياسة الاستبدال والاسترجاع -->
+                    <h4 class="fw-bold text-success">🔄 سياسة الاستبدال والاسترجاع</h4>
+                    <p>نحن نضمن جودة منتجاتنا ونسعى دائمًا لتقديم أفضل خدمة. إليك سياسة واضحة لعمليات الاستبدال والاسترجاع:</p>
+
+                    <h5 class="mt-4">الضمان والاستبدال (في حالة وجود عيب صناعة)</h5>
+                    <ul>
+                        <li>المنتج مكفول بضمان لمدة <strong>عامين كاملين</strong> ضد عيوب الصناعة من تاريخ استلامك للمنتج.</li>
+                        <li>إذا اكتشفت أي عيب صناعة، يرجى التواصل معنا مباشرةً. سيتم استبدال المنتج <strong>بقطعة أخرى جديدة</strong> تمامًا دون تحميلك أي تكاليف شحن إضافية.</li>
+                        <li>الضمان لا يشمل الأعطال الناتجة عن سوء الاستخدام (مثل الكسر، الحرق، إلخ).</li>
+                    </ul>
+
+                    <h5 class="mt-4">الاسترجاع (في حالة رغبة العميل وبدون عيب)</h5>
+                    <ul>
+                        <li>يمكنك تقديم طلب استرجاع خلال <strong>14 يومًا</strong> من تاريخ الاستلام، بشرط أن يكون المنتج بحالته الأصلية تمامًا.</li>
+                        <li>بعد استلام المنتج وفحصه، سيتم تحويل قيمة المنتج إليك مخصومًا منها <strong>30%</strong> كمصاريف شحن ومصاريف إدارية.</li>
+                    </ul>
+
+                    <hr class="my-4">
+
+                    <!-- سياسة الخصوصية -->
+                    <h4 class="fw-bold text-success">🔒 سياسة الخصوصية</h4>
+                    <p>نحن نحترم خصوصيتك ونتعهد بحماية بياناتك الشخصية. هذه السياسة توضح كيفية جمع واستخدام بياناتك.</p>
+                    <ul>
+                        <li><strong>جمع البيانات:</strong> نقوم بجمع البيانات الأساسية (الاسم، رقم الهاتف، العنوان) الضرورية لإتمام عملية الشراء وتوصيل الطلب إليك.</li>
+                        <li><strong>استخدام البيانات:</strong> يتم استخدام بياناتك فقط لغرض <strong>معالجة وتوصيل طلبك</strong>. لن نقوم بمشاركة بياناتك مع أي طرف ثالث غير شركة الشحن.</li>
+                        <li><strong>أمان البيانات:</strong> نتخذ كافة الإجراءات اللازمة لحماية بياناتك من الوصول غير المصرح به.</li>
+                    </ul>
+
+                    <div class="alert alert-info mt-4">
+                        <p class="mb-0 fw-bold">لأية استفسارات، يرجى التواصل معنا عبر: [01205234797]</p>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

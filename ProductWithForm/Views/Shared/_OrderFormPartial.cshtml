@@ -1,0 +1,118 @@
+﻿@model ProductWithForm.Models.ProductIndexViewModel
+
+<div class="card shadow-lg border-0 rounded-4 order-form">
+    <div class="card-header text-white text-center rounded-top-4">
+        <h3 class="mb-0">استمارة شراء: @Model.Product.Name</h3>
+        <p class="mb-0 small">باقي خطوة واحدة لإتمام الطلب!</p>
+    </div>
+    <div class="card-body p-4">
+        <form asp-action="Order" method="post">
+            <input type="hidden" asp-for="OrderFormData.ProductName" />
+
+            <!-- ✅ قسم اختيار الكمية الجديد - Radio Buttons -->
+            <div class="mb-4">
+                <label class="form-label fw-bold d-block mb-2">🛍️ اختر الكمية (عرض خاص):</label>
+                <div class="list-group quantity-selection-group">
+                    <!-- اختيار القطعة الواحدة -->
+                    <label for="quantity1" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="radio" asp-for="OrderFormData.Quantity" value="1" id="quantity1" checked>
+                            <strong>قطعة واحدة</strong>
+                        </div>
+                        <span class="fw-bolder text-success">4,299 جنيه</span>
+                    </label>
+                    <!-- اختيار القطعتين -->
+                    <label for="quantity2" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="radio" asp-for="OrderFormData.Quantity" value="2" id="quantity2">
+                            <strong>قطعتين (الأكثر مبيعًا)</strong>
+                        </div>
+                        <div>
+                            <span class="badge bg-danger me-2">خصم 600 جنيه</span>
+                            <span class="fw-bolder text-success">7,999 جنيه</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- باقي حقول الفورم -->
+            <div class="mb-3">
+                <label asp-for="OrderFormData.CustName" class="form-label fw-bold">👤 الاسم بالكامل</label>
+                <input asp-for="OrderFormData.CustName" class="form-control rounded-3 shadow-sm" placeholder="اكتب اسمك الثلاثي هنا" />
+                <span asp-validation-for="OrderFormData.CustName" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.PhoneNumber" class="form-label fw-bold">📞 رقم الهاتف الأساسي</label>
+                <input asp-for="OrderFormData.PhoneNumber" class="form-control rounded-3 shadow-sm" placeholder="سيتم التواصل معك على هذا الرقم" />
+                <span asp-validation-for="OrderFormData.PhoneNumber" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.WhatsApp" class="form-label fw-bold">🟢 رقم الواتساب (اختياري)</label>
+                <input asp-for="OrderFormData.WhatsApp" class="form-control rounded-3 shadow-sm" placeholder="إذا كان مختلفاً عن الرقم الأساسي" />
+                <span asp-validation-for="OrderFormData.WhatsApp" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.Governorate" class="form-label fw-bold">📍 المحافظة</label>
+                <select asp-for="OrderFormData.Governorate" class="form-select rounded-3 shadow-sm">
+                    <option value="" selected disabled>-- اختر محافظتك --</option>
+                    <!-- ... كل المحافظات ... -->
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="الدقهلية">الدقهلية</option>
+                    <option value="الشرقية">الشرقية</option>
+                    <option value="القليوبية">القليوبية</option>
+                    <option value="البحيرة">البحيرة</option>
+                    <option value="الغربية">الغربية</option>
+                    <option value="المنوفية">المنوفية</option>
+                    <option value="كفر الشيخ">كفر الشيخ</option>
+                    <option value="الفيوم">الفيوم</option>
+                    <option value="بني سويف">بني سويف</option>
+                    <option value="المنيا">المنيا</option>
+                    <option value="أسيوط">أسيوط</option>
+                    <option value="سوهاج">سوهاج</option>
+                    <option value="قنا">قنا</option>
+                    <option value="الأقصر">الأقصر</option>
+                    <option value="أسوان">أسوان</option>
+                    <option value="البحر الأحمر">البحر الأحمر</option>
+                    <option value="مطروح">مطروح</option>
+                    <option value="الوادي الجديد">الوادي الجديد</option>
+                    <option value="السويس">السويس</option>
+                    <option value="الإسماعيلية">الإسماعيلية</option>
+                    <option value="بورسعيد">بورسعيد</option>
+                    <option value="دمياط">دمياط</option>
+                    <option value="شمال سيناء">شمال سيناء</option>
+                    <option value="جنوب سيناء">جنوب سيناء</option>
+                </select>
+                <span asp-validation-for="OrderFormData.Governorate" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.Reagon" class="form-label fw-bold">🏠 المنطقة </label>
+                <input asp-for="OrderFormData.Reagon" class="form-control rounded-3 shadow-sm" placeholder="مثال : مدينة نصر ,اكتوبر , العجمي" />
+                <span asp-validation-for="OrderFormData.Reagon" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.Address" class="form-label fw-bold">🏠 العنوان بالتفصيل</label>
+                <textarea asp-for="OrderFormData.Address" class="form-control rounded-3 shadow-sm" rows="3" placeholder="مثال: الشارع، رقم المنزل، علامة مميزة بجوارك"></textarea>
+                <span asp-validation-for="OrderFormData.Address" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-lg rounded-pill shadow-sm btn-submit-order">
+                    ✅ إتمام الطلب الآن  <span id="finalPriceDisplay"></span> 
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<style>
+    /* ✅ CSS جديد لقسم اختيار الكمية */
+    .quantity-selection-group .list-group-item {
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+        .quantity-selection-group .list-group-item input[type="radio"]:checked ~ * {
+            font-weight: 900;
+        }
+</style>

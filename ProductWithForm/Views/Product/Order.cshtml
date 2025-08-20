@@ -1,0 +1,72 @@
+﻿@model ProductWithForm.Models.ProductIndexViewModel
+
+<div class="card shadow-lg border-0 rounded-4 order-form">
+    <div class="card-header text-white text-center rounded-top-4">
+        <h3 class="mb-0">استمارة شراء: @Model.Product.Name</h3>
+        <p class="mb-0 small">املأ بياناتك لإتمام الطلب وسيصلك في أسرع وقت</p>
+    </div>
+    <div class="card-body p-4">
+        <form asp-action="Order" method="post">
+            <input type="hidden" asp-for="OrderFormData.ProductName" />
+            <input type="hidden" id="productPrice" value="@Model.Product.Price" />
+
+            <div class="mb-3">
+                <label asp-for="OrderFormData.CustName" class="form-label fw-bold">👤 الاسم بالكامل</label>
+                <input asp-for="OrderFormData.CustName" class="form-control rounded-3 shadow-sm" placeholder="اكتب اسمك الثلاثي هنا" />
+                <span asp-validation-for="OrderFormData.CustName" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OrderFormData.PhoneNumber" class="form-label fw-bold">📞 رقم الهاتف الأساسي</label>
+                <input asp-for="OrderFormData.PhoneNumber" class="form-control rounded-3 shadow-sm" placeholder="سيتم التواصل معك على هذا الرقم" />
+                <span asp-validation-for="OrderFormData.PhoneNumber" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OrderFormData.WhatsApp" class="form-label fw-bold">🟢 رقم الواتساب (اختياري)</label>
+                <input asp-for="OrderFormData.WhatsApp" class="form-control rounded-3 shadow-sm" placeholder="إذا كان مختلفاً عن الرقم الأساسي" />
+                <span asp-validation-for="OrderFormData.WhatsApp" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OrderFormData.Governorate" class="form-label fw-bold">📍 المحافظة</label>
+                <select asp-for="OrderFormData.Governorate" class="form-select rounded-3 shadow-sm">
+                    <option value="" selected disabled>-- اختر محافظتك --</option>
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <!-- ... أضف باقي المحافظات ... -->
+                </select>
+                <span asp-validation-for="OrderFormData.Governorate" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.Reagon" class="form-label fw-bold">المنطقه</label>
+                <input asp-for="OrderFormData.Reagon" class="form-control rounded-3 shadow-sm" placeholder="مثال : مدينه نصر ,  اكتوبر , العجمي ..." />
+                <span asp-validation-for="OrderFormData.Reagon" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OrderFormData.Address" class="form-label fw-bold">🏠 العنوان بالتفصيل</label>
+                <textarea asp-for="OrderFormData.Address" class="form-control rounded-3 shadow-sm" rows="3" placeholder="مثال: الشارع، رقم المنزل، علامة مميزة بجوارك"></textarea>
+                <span asp-validation-for="OrderFormData.Address" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label asp-for="OrderFormData.Quantity" class="form-label fw-bold">🛍️ الكمية</label>
+                    <select asp-for="OrderFormData.Quantity" id="quantitySelect" class="form-select rounded-3 shadow-sm">
+                        <option value="1">قطعة واحدة</option>
+                        <option value="2">قطعتين</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">💵 السعر الإجمالي</label>
+                    <input id="totalPriceInput" class="form-control rounded-3 shadow-sm total-price-input" readonly />
+                </div>
+            </div>
+
+            <div class="d-grid mt-3">
+                <button type="submit" class="btn btn-lg rounded-pill shadow-sm btn-submit-order">✅ إتمام الطلب الآن</button>
+            </div>
+        </form>
+    </div>
+</div>
