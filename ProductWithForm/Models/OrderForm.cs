@@ -26,7 +26,7 @@ namespace ProductWithForm.Models
         [Display(Name = "العنوان بالتفصيل")]
         public string Address { get; set; }
 
-        public int Quantity { get; set; }
+        public int Quantity { get; set; }      
 
         public decimal TotalPrice { get; set; }
 
